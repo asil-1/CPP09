@@ -4,12 +4,12 @@ CXX			:=	c++
 CXXFLAGS	:=	-Wall -Werror -Wextra -std=c++98 -MMD -MP
 
 BUILD_DIR	:=	obj/
-SRC			:=	main.cpp\
+SRC			:=	main.cpp \
 				PmergeMe.cpp
 
 OBJS		:=	$(SRC:%.cpp=$(BUILD_DIR)%.o)
 DEPS		:=	$(SRC:%.cpp=$(BUILD_DIR)%.d)
-OBJ_DIR		:=	$(sort $(dir $(NAME)))
+OBJ_DIR		:=	$(sort $(dir $(OBJS)))
 
 #Color_______________________
 COLOR		:=	\033[0;38;5;12m
