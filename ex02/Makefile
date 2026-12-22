@@ -4,8 +4,10 @@ CXX			:=	c++
 CXXFLAGS	:=	-Wall -Werror -Wextra -std=c++98 -MMD -MP
 
 BUILD_DIR	:=	obj/
-SRC			:=	main.cpp \
-				PmergeMe.cpp
+SRC			:=	main.cpp\
+				PmergeMe.cpp\
+				print.cpp\
+				parsing.cpp
 
 OBJS		:=	$(SRC:%.cpp=$(BUILD_DIR)%.o)
 DEPS		:=	$(SRC:%.cpp=$(BUILD_DIR)%.d)

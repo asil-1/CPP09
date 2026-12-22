@@ -1,0 +1,6 @@
+*.md
+*.pdf
+*.o
+*.d
+obj/
+test_main.cpp

@@ -5,42 +5,37 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ldepenne <ldepenne@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 06:56:50 by ldepenne          #+#    #+#             */
-/*   Updated: 2026/12/17 18:07:46 by ldepenne         ###   ########.fr       */
+/*   Created: 2026/12/18 16:21:14 by ldepenne          #+#    #+#             */
+/*   Updated: 2026/12/21 16:49:10 by ldepenne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
-#include <cstdlib>
-#include <ctime>
 
-// void	randgen(std::vector<int> &vec, size_t tabsize)
-// {
-// 	int	rand;
-// 	for (;tabsize > 0; tabsize--)
-// 	{
-// 		rand = std::rand() % 100;
-// 		vec.push_back(rand);
-// 	}
-// }
-
-// int	main(void)
-// {
-// 	std::srand(std::time(NULL));
-// 	std::vector<int>	array;
-// 	randgen(array, 10);
-// 	std::cout << tabIsSort(array) << std::endl;
-// }
+void	setVector(std::vector<int>& array, int max, char **arg)
+{
+	for (int i = 1; i < max; i++)
+		array.push_back(atoi(arg[i]));
+	std::cout << "Before: ";
+	printVec(array);
+}
 
 int	main(int ac, char **av)
 {
 	if (ac < 2)
+		return printErr("the program expect more param", 0);
+	if (parsing(av) != 0)
+		return printErr("the arguments must be positive integers", 0);
+
+	std::vector<int>	array;
+	setVector(array, ac, av);
+
+	if (tabIsSort(array))
 	{
-		std::cerr << "Error: the program expect more param" << std::endl;
+		std::cout << "After: ";
+		printVec(array);
+		/* @todo print time */
 		return 0;
 	}
-	std::vector<int>	array;
-	for (int i = 1; i < ac; i++)
-		array.push_back(atoi(av[i]));
-	std::cout << "result: " << tabIsSort(array) << std::endl;
+	fordJohnson(array, 2);
 }
